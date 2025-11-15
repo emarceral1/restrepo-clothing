@@ -1,0 +1,49 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tienda - Restrepo Clothing</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="brand"><img src="logo.png" alt="Restrepo" class="logo-img"/><span>RESTREPO</span></div>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="shop.html">Tienda</a>
+    <a href="about.html">Nosotros</a>
+    <a href="contact.html">Contacto</a>
+    <a href="cart.html" class="cart-link">Carrito (<span id="cart-count">0</span>)</a>
+  </nav>
+</header>
+
+<main class="container">
+  <div class="shop-header">
+    <h1>Tienda</h1>
+    <div class="controls">
+      <input id="search" placeholder="Buscar productos..." />
+      <select id="filter">
+        <option value="">Todas las categorías</option>
+      </select>
+      <select id="sort">
+        <option value="">Ordenar</option>
+        <option value="price-asc">Precio: bajo a alto</option>
+        <option value="price-desc">Precio: alto a bajo</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="products" class="products-grid"></div>
+</main>
+
+<footer>
+  <div>Contacto WhatsApp: <a href="https://wa.me/573107775175" target="_blank">+57 310 777 5175</a></div>
+  <div>© 2025 Restrepo Clothing</div>
+</footer>
+
+<script src="common.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>

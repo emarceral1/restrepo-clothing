@@ -1,0 +1,33 @@
+
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>Contacto - Restrepo Clothing</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="site-header">
+  <div class="brand"><img src="logo.png" alt="Restrepo" class="logo-img"/><span>RESTREPO</span></div>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="shop.html">Tienda</a>
+    <a href="about.html">Nosotros</a>
+    <a href="contact.html">Contacto</a>
+    <a href="cart.html" class="cart-link">Carrito (<span id="cart-count">0</span>)</a>
+  </nav>
+</header>
+<main class="container">
+  <h1>Contacto</h1>
+  <p>WhatsApp: <a href="https://wa.me/573107775175" target="_blank">+57 310 777 5175</a></p>
+  <form id="contact-form">
+    <input placeholder="Tu nombre" id="name"/><input placeholder="Tu correo" id="email"/><textarea placeholder="¿En qué te ayudamos?" id="message"></textarea>
+    <button type="submit" class="btn">Enviar</button>
+  </form>
+</main>
+<footer>
+  <div>Contacto WhatsApp: <a href="https://wa.me/573107775175" target="_blank">+57 310 777 5175</a></div>
+  <div>© 2025 Restrepo Clothing</div>
+</footer>
+<script src="common.js"></script>
+<script>
+document.getElementById('contact-form').addEventListener('submit', function(e){ e.preventDefault(); alert('Gracias — te contactaremos por WhatsApp.'); window.location.href = 'https://wa.me/573107775175?text=' + encodeURIComponent('Contacto desde web: ' + document.getElementById('name').value + ' - ' + document.getElementById('message').value); });
+</script>
+</body>
+</html>

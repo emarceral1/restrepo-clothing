@@ -1,0 +1,46 @@
+
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>Admin - Restrepo Clothing</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<main class="container">
+  <h1>Panel Admin (local)</h1>
+  <p>Agrega productos rápido. Los productos se guardan en localStorage (útil si no tienes servidor aún).</p>
+  <form id="product-form">
+    <input id="p-title" placeholder="Título" required/>
+    <input id="p-price" type="number" placeholder="Precio (COP)" required/>
+    <input id="p-img" placeholder="URL imagen"/>
+    <input id="p-category" placeholder="Categoría"/>
+    <textarea id="p-desc" placeholder="Descripción"></textarea>
+    <button class="btn">Agregar producto</button>
+  </form>
+  <div id="admin-msg"></div>
+  <h2>Productos actuales</h2>
+  <div id="admin-list"></div>
+  <p><em>Nota: esta es una solución para editar sin servidor. Cuando tengas GitHub, te enseño a usar un JSON real en el repo.</em></p>
+</main>
+<script src="common.js"></script>
+<script>
+function loadAdmin(){
+  const list = JSON.parse(localStorage.getItem('restrepo_products')||'null');
+  const initial = null;
+  const products = list || null;
+  document.getElementById('admin-list').innerHTML = products ? products.map(p=>'<div class="admin-card">'+p.title+' - $'+p.price+'</div>').join('') : 'No hay productos extra.';
+}
+document.getElementById('product-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  const title = document.getElementById('p-title').value;
+  const price = Number(document.getElementById('p-price').value);
+  const img = document.getElementById('p-img').value||'https://via.placeholder.com/600';
+  const category = document.getElementById('p-category').value||'General';
+  const desc = document.getElementById('p-desc').value||'';
+  const existing = JSON.parse(localStorage.getItem('restrepo_products')||'[]');
+  const next = existing.concat([{id:Date.now(), title, price, img, category, desc, variants:[]}]);
+  localStorage.setItem('restrepo_products', JSON.stringify(next));
+  document.getElementById('admin-msg').innerText = 'Producto agregado (local). Refresca tienda.';
+  loadAdmin();
+});
+loadAdmin();
+</script>
+</body>
+</html>

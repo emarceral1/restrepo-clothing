@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1,
+    "title": "Camiseta Minimalista",
+    "price": 50000,
+    "variants": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "img": "https://via.placeholder.com/600x600?text=Camiseta+Minimalista",
+    "category": "Camisetas",
+    "desc": "Algodón 100% - Corte unisex."
+  },
+  {
+    "id": 2,
+    "title": "Hoodie Restrepo",
+    "price": 120000,
+    "variants": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "img": "https://via.placeholder.com/600x600?text=Hoodie+Restrepo",
+    "category": "Sudaderas",
+    "desc": "Sudadera con capucha y logo bordado."
+  },
+  {
+    "id": 3,
+    "title": "Pantalón Jogger",
+    "price": 59000,
+    "variants": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "img": "https://via.placeholder.com/600x600?text=Jogger",
+    "category": "Pantalones",
+    "desc": "Jogger ajustado, cintura elástica."
+  },
+  {
+    "id": 4,
+    "title": "Gorra Minimal",
+    "price": 25000,
+    "variants": [],
+    "img": "https://via.placeholder.com/600x600?text=Gorra+Minimal",
+    "category": "Accesorios",
+    "desc": "Gorra con bordado discreto RESTREPO."
+  }
+]
